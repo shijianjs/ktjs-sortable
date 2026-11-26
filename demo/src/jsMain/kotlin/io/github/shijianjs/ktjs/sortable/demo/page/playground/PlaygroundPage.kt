@@ -5,8 +5,8 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -97,7 +97,7 @@ internal class PlaygroundPage : DemoPage() {
         val section = SectionBlock.NAME { show() }
         binder.bind(section.heading) { it.heading }
         binder.bind(section.hint) { it.hint }
-        section.body.append(exampleBox(null, list, row(shuffle, reverse, readOrder), status.root))
+        section.body.append(ExampleBox.NAME { add(list, Row.NAME { add(shuffle, reverse, readOrder) }, status.root) })
 
         body.append(section.root)
         writeOrder()
