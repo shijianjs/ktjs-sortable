@@ -10,6 +10,7 @@ import io.github.shijianjs.ktjs.demo.page.Blocks.row
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.sortable.Sortable
 import io.github.shijianjs.ktjs.sortable.createSortable
@@ -18,6 +19,7 @@ import io.github.shijianjs.ktjs.vaadin.card.createCard
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
 import io.github.shijianjs.ktjs.vaadin.verticallayout.createVerticalLayout
+import web.cssom.pct
 import web.dom.ElementId
 import web.dom.clickEvent
 import web.events.EventHandler
@@ -42,7 +44,7 @@ internal class PlaygroundPage : DemoPage() {
     private val binder = Binder(playgroundTexts)
 
     private val list: HTMLElement = createVerticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply {
-        style.setProperty("width", "100%")
+        inlineStyle.width = 100.pct
         id = ElementId("sortable-list")
     }
 
