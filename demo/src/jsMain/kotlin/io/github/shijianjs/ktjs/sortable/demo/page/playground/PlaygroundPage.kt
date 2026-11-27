@@ -12,6 +12,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.sortable.Sortable
 import io.github.shijianjs.ktjs.sortable.createSortable
+import io.github.shijianjs.ktjs.sortable.demo.dataIdAttr
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
@@ -59,7 +60,7 @@ internal class PlaygroundPage : DemoPage() {
             val card = VaadinTagName.card {
                 addTheme(io.github.shijianjs.ktjs.vaadin.card.CardVariants.outlined)
             }
-            card.dataset["id"] = item.id
+            card.dataIdAttr.value = item.id
             card.style.cursor = "grab"
             card.append(
                 HtmlTagName.strong { textContent = item.name },
