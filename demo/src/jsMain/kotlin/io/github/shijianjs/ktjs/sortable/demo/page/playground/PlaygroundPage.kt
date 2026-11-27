@@ -59,7 +59,7 @@ internal class PlaygroundPage : DemoPage() {
             val card = VaadinTagName.card {
                 addTheme(io.github.shijianjs.ktjs.vaadin.card.CardVariants.outlined)
             }
-            card.setAttribute("data-id", item.id)
+            card.dataset["id"] = item.id
             card.style.cursor = "grab"
             card.append(
                 HtmlTagName.strong { textContent = item.name },
