@@ -12,11 +12,9 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.sortable.Sortable
 import io.github.shijianjs.ktjs.sortable.createSortable
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.card.createCard
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
-import io.github.shijianjs.ktjs.vaadin.verticallayout.createVerticalLayout
 import web.cssom.pct
 import web.dom.ElementId
 import web.dom.clickEvent
@@ -39,7 +37,7 @@ import web.html.HtmlTagName
  */
 internal class PlaygroundPage : DemoPage() {
 
-    private val list: HTMLElement = createVerticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply {
+    private val list: HTMLElement = VaadinTagName.verticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply {
         inlineStyle.width = 100.pct
         id = ElementId("sortable-list")
     }
@@ -48,17 +46,17 @@ internal class PlaygroundPage : DemoPage() {
 
     private val status = Readout.NAME { show() }
 
-    private val shuffle = createButton()
+    private val shuffle = VaadinTagName.button()
 
-    private val reverse = createButton()
+    private val reverse = VaadinTagName.button()
 
-    private val readOrder = createButton()
+    private val readOrder = VaadinTagName.button()
 
     private lateinit var sortable: Sortable
 
     init {
         english.items.forEach { item ->
-            val card = createCard {
+            val card = VaadinTagName.card {
                 addTheme(io.github.shijianjs.ktjs.vaadin.card.CardVariants.outlined)
             }
             card.setAttribute("data-id", item.id)
