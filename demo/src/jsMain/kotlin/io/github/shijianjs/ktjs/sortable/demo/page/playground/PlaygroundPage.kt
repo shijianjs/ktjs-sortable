@@ -89,8 +89,8 @@ internal class PlaygroundPage : DemoPage() {
         readOrder.clickEvent.addHandler(EventHandler { writeOrder() })
 
         val section = SectionBlock.NAME { show() }
-        playgroundTexts.bind(section.heading) { it.heading }
-        playgroundTexts.bind(section.hint) { it.hint }
+        playgroundTexts.bind(section.heading) { textContent = it.heading }
+        playgroundTexts.bind(section.hint) { textContent = it.hint }
         section.body.append(ExampleBox.NAME { add(list, Row.NAME { add(shuffle, reverse, readOrder) }, status.root) })
 
         body.append(section.root)
