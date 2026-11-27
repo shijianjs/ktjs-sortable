@@ -1,17 +1,15 @@
 package io.github.shijianjs.ktjs.sortable.demo.page.playground
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.ExampleBox
-import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Readout
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.sortable.Sortable
 import io.github.shijianjs.ktjs.sortable.createSortable
 import io.github.shijianjs.ktjs.vaadin.button.createButton
@@ -41,8 +39,6 @@ import web.html.HtmlTagName
  */
 internal class PlaygroundPage : DemoPage() {
 
-    private val binder = Binder(playgroundTexts)
-
     private val list: HTMLElement = createVerticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply {
         inlineStyle.width = 100.pct
         id = ElementId("sortable-list")
@@ -59,8 +55,6 @@ internal class PlaygroundPage : DemoPage() {
     private val readOrder = createButton()
 
     private lateinit var sortable: Sortable
-
-    private var current: PlaygroundTexts = english
 
     init {
         english.items.forEach { item ->
@@ -95,17 +89,33 @@ internal class PlaygroundPage : DemoPage() {
         readOrder.clickEvent.addHandler(EventHandler { writeOrder() })
 
         val section = SectionBlock.NAME { show() }
-        binder.bind(section.heading) { it.heading }
-        binder.bind(section.hint) { it.hint }
+        playgroundTexts.bind(section.heading) { it.heading }
+        playgroundTexts.bind(section.hint) { it.hint }
         section.body.append(ExampleBox.NAME { add(list, Row.NAME { add(shuffle, reverse, readOrder) }, status.root) })
 
         body.append(section.root)
         writeOrder()
+        playgroundTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            shuffle.textContent = copy.shuffle
+            reverse.textContent = copy.reverse
+            readOrder.textContent = copy.readOrder
+            copy.items.forEach { item ->
+                val card = cards.first { it.getAttribute("data-id") == item.id }
+                card.replaceChildren(
+                    HtmlTagName.strong { textContent = item.name },
+                    HtmlTagName.span { textContent = item.detail },
+                )
+            }
+            writeOrder()
+        }
     }
 
     /** Reads the order from upstream, so the readout cannot drift from the DOM. */
     private fun writeOrder() {
-        status.set("${current.statusPrefix}: ${sortable.toArray().joinToString(", ")}")
+        status.set("${playgroundTexts.current.statusPrefix}: ${sortable.toArray().joinToString(", ")}")
     }
 
     /** A fixed permutation rather than a random one, so a test can predict it. */
@@ -116,26 +126,9 @@ internal class PlaygroundPage : DemoPage() {
 
     private fun reversed(): Array<String> = sortable.toArray().reversedArray()
 
-    override fun applyTranslation(lang: Lang) {
-        current = playgroundTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
-        shuffle.textContent = current.shuffle
-        reverse.textContent = current.reverse
-        readOrder.textContent = current.readOrder
-        current.items.forEach { item ->
-            val card = cards.first { it.getAttribute("data-id") == item.id }
-            card.replaceChildren(
-                HtmlTagName.strong { textContent = item.name },
-                HtmlTagName.span { textContent = item.detail },
-            )
-        }
-        writeOrder()
-    }
-
     companion object : PlaygroundPageDefaultReference() {
         private val english: PlaygroundTexts = PlaygroundTexts(
+            i18nLang = Langs.EN,
             title = "Playground",
             summary = "A list created by `createSortable`: rows can be dragged, and the buttons drive " +
                 "`sort()` and `toArray()`.",
@@ -155,6 +148,7 @@ internal class PlaygroundPage : DemoPage() {
             ),
         )
         private val chinese: PlaygroundTexts = PlaygroundTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "演练场",
             summary = "用 `createSortable` 建的一个列表：行可以拖，按钮驱动 `sort()` 与 `toArray()`。",
             heading = "拖动这些行",
@@ -172,9 +166,6 @@ internal class PlaygroundPage : DemoPage() {
                 PlaygroundItemTexts("echo", "Echo", "通过 toArray() 报出"),
             ),
         )
-        private val playgroundTexts: Translations<PlaygroundTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val playgroundTexts: Translations<PlaygroundTexts> = Translations(english, chinese)
     }
 }
