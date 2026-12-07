@@ -1,6 +1,6 @@
 # ktjs-sortable
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-sortable-logo.png" width="120" alt="ktjs-sortable"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-sortable-logo.svg" width="120" alt="ktjs-sortable"></p>
 
 A Kotlin/JS wrapper for [`sortablejs`](https://www.npmjs.com/package/sortablejs): the `Sortable` class,
 its options, its eleven callbacks and the static registry it keeps.

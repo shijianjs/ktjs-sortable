@@ -1,6 +1,6 @@
 # ktjs-sortable
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-sortable-logo.png" width="120" alt="ktjs-sortable"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-sortable-logo.svg" width="120" alt="ktjs-sortable"></p>
 
 [`sortablejs`](https://www.npmjs.com/package/sortablejs) 的 Kotlin/JS 封装：`Sortable` 类、它的选项、
 它的十一个回调，以及它保存的静态注册表。
