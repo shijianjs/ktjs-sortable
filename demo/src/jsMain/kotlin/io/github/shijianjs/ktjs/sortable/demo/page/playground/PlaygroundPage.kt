@@ -16,6 +16,7 @@ import io.github.shijianjs.ktjs.sortable.demo.dataIdAttr
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
+import web.cssom.grab
 import web.cssom.pct
 import web.dom.ElementId
 import web.dom.clickEvent
@@ -24,6 +25,7 @@ import web.events.addHandler
 import web.html.HTMLDivElement
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import web.cssom.Cursor
 
 /**
  * The one thing the wrapper exists for: a list whose rows a reader can drag.
@@ -61,7 +63,7 @@ internal class PlaygroundPage : DemoPage() {
                 addTheme(io.github.shijianjs.ktjs.vaadin.card.CardVariants.outlined)
             }
             card.dataIdAttr.value = item.id
-            card.style.cursor = "grab"
+            card.style.cursor = Cursor.grab
             card.append(
                 HtmlTagName.strong { textContent = item.name },
                 HtmlTagName.span { textContent = item.detail },
