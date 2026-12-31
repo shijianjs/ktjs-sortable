@@ -75,7 +75,7 @@ createSortable(targetEl) {
 
 ```mermaid
 flowchart LR
-    string["group = \"board\""] --> norm["_prepareGroup"]
+    string["group = #quot;board#quot;"] --> norm["_prepareGroup"]
     object["group = {name, pull, put}"] --> norm
     norm --> stored["options.group<br/>{name, pull, put, revertClone}"]
     stored --> drag["a drag crossing two lists"]
