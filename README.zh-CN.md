@@ -97,4 +97,4 @@ npm 包不带 `.d.ts`：声明按 `src/Sortable.js` 写，再与 `@types/sortabl
 ## 许可证
 
 以 [MIT License](LICENSE) 发布。`sortablejs` 同样是 MIT，版权归 SortableJS——
-见[许可证](https://shijianjs.github.io/ktjs-sortable/zh-Hans/guide/licensing)。
+见[许可证](https://shijianjs.github.io/ktjs-sortable/zh-Hans/user-guide/licensing)。

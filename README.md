@@ -103,4 +103,4 @@ registrations into a single deployment.
 ## License
 
 Released under the [MIT License](LICENSE). `sortablejs` is MIT too, © SortableJS — see
-[Licensing](https://shijianjs.github.io/ktjs-sortable/guide/licensing).
+[Licensing](https://shijianjs.github.io/ktjs-sortable/user-guide/licensing).

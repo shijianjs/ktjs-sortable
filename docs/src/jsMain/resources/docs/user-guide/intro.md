@@ -45,9 +45,9 @@ flowchart LR
 
 ## Reading order
 
-1. [Getting started](guide/getting-started.md) — the dependency, a build, the first list.
-2. [Usage](guide/usage.md) — options, groups, events, order in and out, and the statics.
-3. [Licensing](guide/licensing.md) — MIT on both sides, and what the wrapper deliberately leaves out.
+1. [Getting started](getting-started.md) — the dependency, a build, the first list.
+2. [Usage](usage.md) — options, groups, events, order in and out, and the statics.
+3. [Licensing](licensing.md) — MIT on both sides, and what the wrapper deliberately leaves out.
 
 The [demo](https://shijianjs.github.io/ktjs-sortable/demo/) is a running consumer of this module, and
 the [API reference](https://shijianjs.github.io/ktjs-sortable/api/) is the Dokka output for every
